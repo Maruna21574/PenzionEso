@@ -1,6 +1,9 @@
 @use '../abstracts/tokens' as t;
 @use '../abstracts/mixins' as m;
 *, *::before, *::after { box-sizing: border-box; }
+// nič nesmie vytekať do strán; Safari na mobile samotné orezanie na body nestačí
+html, main, .site-footer { overflow-x: clip; }
+input[type=date] { min-width: 0; max-width: 100%; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
 body {
   margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; color: var(--ink);
