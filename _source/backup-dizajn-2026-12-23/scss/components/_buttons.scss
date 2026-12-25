@@ -1,0 +1,13 @@
+@use '../abstracts/tokens' as t;
+.btn { --bg: #{t.$brown-900}; --fg: #fff; display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 1.5rem; border-radius: 999px; border: 2px solid transparent; background: var(--bg); color: var(--fg); font-weight: 600; font-size: .97rem; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s, background .2s, color .2s, border-color .2s; white-space: nowrap;
+  .icon { width: 1.15em; height: 1.15em; transition: transform .25s var(--ease); }
+  &:hover { transform: translateY(-2px); box-shadow: var(--shadow); .icon:last-child:not(:first-child) { transform: translateX(3px); } }
+  &:active { transform: translateY(0); }
+  &--primary { --bg: #{t.$brown-600}; &:hover { --bg: #{t.$brown-700}; } }
+  &--accent { --bg: #{t.$amber-500}; --fg: #{t.$brown-950}; &:hover { --bg: #{t.$amber-400}; } }
+  &--outline { --bg: transparent; --fg: #{t.$brown-900}; border-color: rgba(42, 29, 18, .25); &:hover { border-color: t.$brown-900; --bg: #{t.$brown-900}; --fg: #fff; } }
+  &--ghost-light { --bg: rgba(255, 255, 255, .1); --fg: #fff; border-color: rgba(255, 255, 255, .4); backdrop-filter: blur(6px); &:hover { --bg: #fff; --fg: #{t.$brown-900}; } }
+  &--text { --bg: transparent; --fg: #{t.$brown-600}; padding-inline: .4rem; box-shadow: none !important; &:hover { transform: none; --fg: #{t.$brown-900}; } }
+  &--lg { padding: 1.05rem 1.9rem; font-size: 1.02rem; }
+  &--block { width: 100%; }
+}

@@ -1,0 +1,30 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; background: t.$paper; color: t.$brand-900; border-bottom: var(--rule);
+  .brand__logo--light { display: none; }
+  &.is-scrolled .topbar { margin-top: calc(var(--topbar-h) * -1); }
+}
+.topbar { height: var(--topbar-h); background: t.$brand-600; color: #fff; font-size: .8rem; transition: margin .35s var(--ease);
+  &__in { display: flex; align-items: center; gap: 1.6rem; height: 100%; }
+  a, span { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; } a:hover { color: t.$amber-300; }
+  .icon { width: 1em; height: 1em; color: t.$amber-300; }
+  &__spacer { flex: 1; } }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1.5rem; }
+.brand { display: inline-flex; text-decoration: none; &__logo { height: 56px; width: auto; } }
+.nav { display: flex; align-items: center; gap: 2rem;
+  ul { display: flex; gap: 1.6rem; }
+  a:not(.btn) { display: block; padding: .5rem 0; text-decoration: none; font-weight: 500; font-size: .95rem; background: linear-gradient(t.$brand-600, t.$brand-600) left bottom / 0 2px no-repeat; transition: background-size .3s var(--ease), color .2s;
+    &:hover, &[aria-current] { background-size: 100% 2px; }
+    &[aria-current] { color: t.$brand-600; } } }
+.nav-toggle { display: none; width: 48px; height: 48px; border: 0; background: transparent; place-items: center; color: inherit; .icon { width: 28px; height: 28px; } .icon--close { display: none; }
+  &[aria-expanded='true'] { .icon--open { display: none; } .icon--close { display: block; } } }
+@media (max-width: 1140px) {
+  .nav-toggle { display: grid; }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; height: calc(100vh - 100%); height: calc(100dvh - 100%); background: t.$paper; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.5rem; padding: 1rem 1.5rem 7rem; overflow-y: auto; transform: translateY(-12px); opacity: 0; visibility: hidden; transition: .3s var(--ease);
+    ul { flex-direction: column; gap: 0; }
+    a:not(.btn) { padding: 1rem 0; font-family: var(--font-display); font-size: 1.6rem; border-bottom: 1px solid var(--line); }
+    &__cta { justify-content: center; } }
+  .site-header.nav-open .nav { transform: none; opacity: 1; visibility: visible; }
+  body.nav-lock { overflow: hidden; }
+}
+@media (max-width: 719px) { :root { --header-h: 70px; --topbar-h: 34px; } .brand__logo { height: 46px; } }

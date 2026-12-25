@@ -1,0 +1,40 @@
+// Charakter pôvodného webu: hnedá a biela, pätkové nadpisy, ostré hrany.
+@use 'abstracts/tokens' as t;
+@use 'abstracts/mixins' as m;
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: -.005em; }
+h1 em, h2 em, h3 em { font: inherit; color: inherit; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); color: t.$brown-600; }
+.section-head .eyebrow, .split__text > .eyebrow, .page-hero .eyebrow, .footer-cta .eyebrow { display: none; }
+.btn { border-radius: 4px; font-weight: 700; &:hover { transform: none; box-shadow: none; } &--accent { --bg: #fff; --fg: #{t.$brown-600}; border-color: t.$brown-600; &:hover { --bg: #{t.$brown-600}; --fg: #fff; } } }
+input[type=text], input[type=email], input[type=tel], input[type=date], input[type=search], select, textarea { border-radius: 4px; }
+.chip, .chips li, .tag, .open-badge, .check--pill span, .occasion-list li, .search input { border-radius: 4px; }
+.feature, .pizza-card, .activity, .mini-card, .order-step, .faq__item, .info-card, .daily__day { border-radius: 4px; }
+.feature, .pizza-card, .activity, .mini-card { &:hover { transform: none; } }
+.feature__icon { background: none; width: auto; height: auto; display: block; color: t.$brown-600; }
+.footer-cta { background: t.$brown-600; }
+.site-footer { background: t.$brown-950; color: #e0d6ca; .footer-hours dd, .footer-bottom { color: #b5a796; } }
+
+// hlavička
+.topbar { display: none; }
+.site-header { background: #fff; backdrop-filter: none;
+  &.is-transparent:not(.is-scrolled):not(.nav-open) { background: rgba(20, 12, 4, .45); } }
+.brand__logo { height: 60px; }
+@media (min-width: 1081px) {
+  .nav { flex: 1; justify-content: flex-end; gap: 1rem;
+    ul { margin-inline: auto; }
+    a:not(.btn) { border-radius: 0; font-weight: 500; font-size: 1.05rem; &:hover { background: none; text-decoration: underline; text-underline-offset: .5em; } &[aria-current]::after { display: none; } &[aria-current] { text-decoration: underline; text-underline-offset: .5em; } } }
+  .site-header .nav__cta { --bg: #fff; --fg: #{t.$brown-600}; border-color: #fff; padding: .85rem 1.8rem; }
+  .site-header.is-scrolled .nav__cta, .site-header:not(.is-transparent) .nav__cta { --bg: #{t.$brown-600}; --fg: #fff; border-color: t.$brown-600; }
+}
+@media (max-width: 719px) { :root { --header-h: 72px; --topbar-h: 0px; } .brand__logo { height: 46px; } }
+
+// spodná lišta na mobile: hnedá a až po odrolovaní
+.mobile-bar { border-radius: 6px; background: #{t.$brown-950}; a { border-radius: 4px; &.is-primary { background: #fff; color: t.$brown-600; } } transition: transform .3s, visibility .3s; }
+.has-hero .site-header:not(.is-scrolled) ~ .mobile-bar { transform: translateY(150%); visibility: hidden; }
+
+h1 em, .page-hero h1 em { color: inherit; }
+.room-card__price, .price-pill { border-radius: 4px; }
+// bez posúvania do strany na mobile (kontakt, rezervácia)
+.map { width: 100%; }
+.reserve { grid-template-columns: minmax(0, 1fr); @include m.up(t.$bp-lg) { grid-template-columns: minmax(0, 1fr) 400px; } }
+@media (max-width: 599px) { .btn { white-space: normal; text-align: center; } }

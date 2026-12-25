@@ -1,0 +1,44 @@
+// Penzión Eso – redizajn: veľká typografia, fotografie od okraja po okraj, žiadne ozdoby.
+@use 'abstracts/tokens' as t;
+@use 'abstracts/mixins' as m;
+body { font-size: 1.08rem; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.035em; line-height: .98; }
+h1 em, h2 em, h3 em, .page-hero h1 em { font: inherit; font-style: normal; color: inherit; }
+h2 { font-size: clamp(2.6rem, 6.5vw, 6rem); }
+.section-head .eyebrow, .split__text > .eyebrow, .page-hero .eyebrow, .footer-cta .eyebrow { display: none; }
+.btn { border-radius: 0; border-width: 0; font-weight: 700; padding: 1.05rem 1.6rem; &:hover { transform: none; box-shadow: none; }
+  &--primary { --bg: #{t.$ink}; &:hover { --bg: #{t.$brown-600}; } }
+  &--accent { --bg: #{t.$amber-500}; --fg: #{t.$ink}; &:hover { --bg: #{t.$ink}; --fg: #fff; } }
+  &--outline, &--ghost-light { border-width: 2px; } }
+input[type=text], input[type=email], input[type=tel], input[type=date], input[type=search], select, textarea { border-radius: 0; }
+.chip, .chips li, .tag, .open-badge, .check--pill span, .occasion-list li, .search input, .feature, .pizza-card, .activity, .mini-card, .order-step, .faq__item, .info-card, .daily__day, .room-card, .room-card__price, .card-form, .reserve__form fieldset, .side-card, .price-table, .cake-list, .review, .map, .notice, .job, .amenities, .gallery-strip__item, .masonry__item { border-radius: 0 !important; }
+.feature, .pizza-card, .activity, .mini-card, .room-card { box-shadow: none; &:hover { transform: none; box-shadow: none; } }
+.feature__icon { background: none; width: auto; height: auto; display: block; color: t.$brown-600; }
+.map { width: 100%; }
+.reserve { grid-template-columns: minmax(0, 1fr); @include m.up(t.$bp-lg) { grid-template-columns: minmax(0, 1fr) 400px; } }
+@media (max-width: 599px) { .btn { white-space: normal; text-align: center; } }
+
+// hlavička
+.topbar { display: none; }
+.site-header { background: t.$cream; backdrop-filter: none; box-shadow: none; border-bottom: 1px solid rgba(18, 16, 14, .15);
+  &.is-transparent:not(.is-scrolled):not(.nav-open) { background: transparent; border-color: rgba(255, 255, 255, .2); }
+  &.nav-open { background: t.$cream; } }
+.site-header .container { width: calc(100% - clamp(2rem, 5vw, 5rem)); max-width: none; }
+.brand__logo { height: 52px; }
+@media (min-width: 1081px) {
+  .nav { flex: 1; justify-content: flex-end; gap: 2.5rem;
+    a:not(.btn) { border-radius: 0; padding: .4rem .7rem; font-size: 1rem; &:hover { background: none; color: t.$amber-500; } &[aria-current]::after { display: none; } &[aria-current] { color: t.$brown-600; } }
+    .btn { padding: .8rem 1.5rem; } }
+  .site-header.is-transparent:not(.is-scrolled) .nav a[aria-current]:not(.btn) { color: t.$amber-300; }
+}
+@media (max-width: 719px) { :root { --header-h: 68px; --topbar-h: 0px; } .brand__logo { height: 42px; } }
+
+.footer-cta { background: t.$amber-500; color: t.$ink; h2 { color: t.$ink; font-size: clamp(2.2rem, 5vw, 4.5rem); } .btn--accent { --bg: #{t.$ink}; --fg: #fff; } .btn--ghost-light { --fg: #{t.$ink}; border-color: t.$ink; &:hover { --bg: #{t.$ink}; --fg: #fff; } } }
+.wordmark { font-size: clamp(4rem, 17.5vw, 19rem); font-weight: 800; letter-spacing: -.06em; line-height: .8; text-align: center; white-space: nowrap; overflow: hidden; padding-top: 2rem; color: t.$cream; }
+.mobile-bar { border-radius: 0; inset: auto 0 0 0; padding: 0; gap: 0; background: t.$ink; box-shadow: none; transition: transform .3s, visibility .3s; a { border-radius: 0; padding-block: 1.1rem; &.is-primary { background: t.$amber-500; color: t.$ink; } } }
+.has-hero .site-header:not(.is-scrolled) ~ .mobile-bar { transform: translateY(100%); visibility: hidden; }
+
+// podstránky
+.page-hero h1 { font-weight: 700; }
+.section-head h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); max-width: 18ch; margin-inline: auto; }
+.section-head--left h2 { margin-inline: 0; }

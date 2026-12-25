@@ -1,0 +1,22 @@
+@use 'abstracts/tokens' as t;
+@use 'abstracts/mixins' as m;
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.035em; line-height: 1.04; }
+h1 em, h2 em, h3 em, .page-hero h1 em { font: inherit; font-style: normal; color: inherit; }
+// zvýrazňovač pod kľúčovým slovom
+h1 em, h2 em, .page-hero h1 em { background: linear-gradient(transparent 68%, rgba(201, 141, 53, .28) 68%, rgba(201, 141, 53, .28) 93%, transparent 93%); box-decoration-break: clone; }
+.page-hero h1 em { background-image: linear-gradient(transparent 68%, t.$amber-500 68%, t.$amber-500 93%, transparent 93%); }
+.map { width: 100%; }
+.reserve { grid-template-columns: minmax(0, 1fr); @include m.up(t.$bp-lg) { grid-template-columns: minmax(0, 1fr) 400px; } }
+@media (max-width: 599px) { .btn { white-space: normal; text-align: center; } }
+.btn--accent { --fg: #fff; &:hover { --bg: #{t.$brown-700}; } }
+.btn--primary { --bg: #{t.$ink}; &:hover { --bg: #{t.$brown-600}; } }
+.footer-cta { background: t.$amber-500; .btn--accent { --bg: #{t.$ink}; } }
+@media (max-width: 719px) { :root { --topbar-h: 0px; } }
+.has-hero .mobile-bar { transition: transform .3s, visibility .3s; }
+.has-hero .site-header:not(.is-scrolled) ~ .mobile-bar { transform: translateY(150%); visibility: hidden; }
+.page-hero h1 { font-weight: 700; }
+
+.btn--accent { --bg: #{t.$brown-600}; --fg: #fff; &:hover { --bg: #{t.$brown-800}; } }
+.top .btn--accent, .calc__total .btn--accent, .footer-cta .btn--accent { --bg: #{t.$amber-500}; --fg: #{t.$ink}; &:hover { --bg: #{t.$amber-300}; } }
+.mobile-bar a.is-primary { background: t.$amber-500; color: t.$ink; }
+.footer-cta { background: t.$brown-600; }

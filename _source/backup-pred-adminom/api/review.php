@@ -1,0 +1,50 @@
+<?php
+declare(strict_types=1);
+/** Nová recenzia od hosťa – uloží sa ako čakajúca na schválenie. */
+if (!function_exists('cfg')) { http_response_code(403); exit; }
+
+$wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+function review_respond(bool $ok, string $msg, int $code = 200): never
+{
+    global $wantsJson;
+    http_response_code($code);
+    if ($wantsJson) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => $ok, 'message' => $msg], JSON_UNESCAPED_UNICODE);
+    } else {
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recenzia</title>'
+           . '<body style="font-family:system-ui;max-width:32rem;margin:15vh auto;padding:1rem;text-align:center"><p>' . e($msg) . '</p><p><a href="/">Späť na web</a></p></body>';
+    }
+    exit;
+}
+
+$thanks = 'Ďakujeme za recenziu! Zverejníme ju po schválení.';
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') review_respond(false, 'Neplatná požiadavka.', 405);
+if (trim((string)($_POST['website'] ?? '')) !== '') review_respond(true, $thanks);
+if (!form_token_ok((string)($_POST['token'] ?? ''))) review_respond(false, 'Platnosť formulára vypršala alebo bol odoslaný príliš rýchlo. Obnovte stránku a skúste to znova.', 400);
+
+$clean = fn(string $k, int $max): string => trim(mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', (string)($_POST[$k] ?? '')), 0, $max));
+$name  = $clean('name', 60);
+$text  = $clean('text', 900);
+$stars = (int)($_POST['stars'] ?? 0);
+
+$errors = [];
+if (mb_strlen($name) < 2) $errors[] = 'Zadajte svoje meno.';
+if ($stars < 1 || $stars > 5) $errors[] = 'Vyberte počet hviezdičiek.';
+if (mb_strlen($text) < 20) $errors[] = 'Napíšte aspoň pár viet (20 znakov).';
+if (preg_match('#https?://|www\.#i', $text . $name)) $errors[] = 'Odkazy v recenzii nie sú povolené.';
+if (empty($_POST['consent'])) $errors[] = 'Potvrďte súhlas so zverejnením.';
+if ($errors) review_respond(false, implode(' ', $errors), 422);
+if (rate_limited('review', 3, 3600)) review_respond(false, 'Príliš veľa recenzií za krátky čas. Skúste to neskôr.', 429);
+
+store_update('reviews', function (array $all) use ($name, $stars, $text) {
+    array_unshift($all, ['id' => bin2hex(random_bytes(6)), 'name' => $name, 'stars' => $stars, 'text' => $text, 'status' => 'pending', 'date' => date('Y-m-d H:i')]);
+    return $all;
+}, reviews_seed());
+
+@mail(cfg('mail_to'), '=?UTF-8?B?' . base64_encode('Nová recenzia čaká na schválenie') . '?=',
+    "Od: $name ($stars/5)\n\n$text\n\nSchváliť: " . abs_url('/admin/?s=recenzie'),
+    "From: " . cfg('mail_from') . "\r\nContent-Type: text/plain; charset=UTF-8");
+
+review_respond(true, $thanks);

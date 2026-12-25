@@ -1,0 +1,11 @@
+node_modules/
+
+# heslá a kľúče (repozitár je verejný)
+config/mail.php
+config/secret.php
+.env
+
+# údaje z webu: prihlásenie do administrácie, rezervácie, správy hostí
+storage/*
+!storage/.gitkeep
+*.log

@@ -1,0 +1,47 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+// Izby – veľké riadky striedavo vľavo/vpravo
+.room-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+.room-card { display: grid; align-items: center; gap: 1.8rem; @include m.up(t.$bp-md) { grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); &:nth-child(even) .room-card__media { order: 2; } }
+  &:hover .room-card__media img { transform: scale(1.04); }
+  &__media { position: relative; display: block; aspect-ratio: 1; @include m.up(t.$bp-md) { aspect-ratio: 6 / 5; } overflow: hidden; border-radius: var(--arch); border: var(--rule); img { @include m.cover; transition: transform .9s var(--ease); } }
+  &__price { position: absolute; left: 50%; bottom: 0; translate: -50% 0; white-space: nowrap; background: var(--paper); border: var(--rule); border-bottom: 0; font-family: var(--font-display); font-size: 1.8rem; padding: .5rem 1.6rem .3rem; small { font-family: var(--font-body); font-size: .75rem; color: var(--muted); } }
+  &__body { display: flex; flex-direction: column; gap: 1.2rem; h3 { font-size: clamp(2rem, 4vw, 3.2rem); a { text-decoration: none; } } p { color: #453b37; font-size: 1.1rem; } }
+  &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; padding-top: .6rem; } }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; li { font-size: .8rem; font-weight: 500; padding: .3rem .8rem; background: var(--sand); border-radius: 3px; color: t.$brand-700; } }
+.price-pill { display: inline-flex; align-items: baseline; gap: .35rem; background: rgba(255, 255, 255, .95); color: t.$brand-900; font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; padding: .45rem 1.4rem; border-radius: 3px; small { font-family: var(--font-body); font-size: .8rem; font-weight: 500; color: var(--muted); } }
+
+// Vlastnosti – linkovaná mriežka
+.features { display: grid; border-top: var(--rule); @include m.up(t.$bp-sm) { grid-template-columns: 1fr 1fr; } @include m.up(t.$bp-lg) { grid-template-columns: repeat(3, 1fr); } &--4 { @include m.up(t.$bp-lg) { grid-template-columns: repeat(4, 1fr); } } &--3 { @include m.up(t.$bp-sm) { grid-template-columns: repeat(3, 1fr); } } }
+.feature { padding: 2.2rem 1.8rem; border-bottom: var(--rule); transition: background .25s;
+  &:hover { background: #fff; }
+  &__icon { display: block; color: t.$brand-600; margin-bottom: 1.4rem; .icon { width: 34px; height: 34px; stroke-width: 1.4; } }
+  h3 { margin-bottom: .6rem; } p { color: #574b46; font-size: .98rem; } }
+
+// Recenzie
+.rating-badge { display: flex; align-items: center; justify-content: center; gap: 1.2rem; margin: -1.5rem auto 3.5rem; b { font-family: var(--font-display); font-size: 4.5rem; line-height: 1; color: t.$brand-600; font-weight: 450; } div { display: grid; .stars { font-size: 1.4rem; } > span:not(.stars) { font-size: .9rem; color: var(--muted); } } }
+.reviews { display: grid; gap: 3rem; @include m.up(t.$bp-md) { grid-template-columns: 1fr 1fr; gap: 3.5rem 5rem; } }
+.review { display: grid; gap: 1.1rem; align-content: start; border-top: var(--rule); padding-top: 1.6rem;
+  blockquote p { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.55; color: t.$ink; }
+  figcaption { display: flex; align-items: center; gap: .8rem; }
+  .avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: t.$brand-600; color: #fff; font-family: var(--font-display); } }
+
+// Okolie – horizontálny scroll
+.explore { overflow: hidden; }
+.hscroll { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; --gutter: max(1.25rem, calc((100vw - var(--container)) / 2)); padding: .5rem var(--gutter) 1.5rem; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: t.$amber-500 transparent; -webkit-overflow-scrolling: touch; }
+.explore-card { flex: 0 0 min(74vw, 300px); scroll-snap-align: start; text-decoration: none; color: #fff;
+  img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--arch); transition: filter .3s; }
+  &:hover img { filter: brightness(1.12); }
+  div { padding-top: 1.1rem; text-align: center; } h3 { color: #fff; font-style: italic; } p { color: #cfc6bd; font-size: .92rem; margin-top: .4rem; } }
+
+// Info karty
+.info-cards { display: grid; gap: .8rem; margin-block: 1.6rem 1.8rem; }
+.info-card { display: flex; gap: 1rem; align-items: center; padding: 1.1rem 1.3rem; background: #fff; border: 1px solid var(--line); border-radius: 3px; text-decoration: none; transition: .25s;
+  > .icon { width: 44px; height: 44px; padding: 11px; border-radius: 3px; background: var(--sand); color: t.$brand-600; }
+  div { display: grid; line-height: 1.4; } b { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); } span { font-weight: 500; }
+  &--link:hover { border-color: t.$brand-600; transform: translateX(4px); box-shadow: var(--shadow-sm); } a { color: t.$brand-600; } }
+
+// Mini karty
+.mini-card { display: block; border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: .4s var(--ease);
+  img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; transition: transform .8s var(--ease); } div { padding: 1.4rem 1.6rem 1.7rem; } h3 { margin-bottom: .3rem; } p { color: var(--muted); font-size: .96rem; }
+  &:hover { transform: translateY(-6px); box-shadow: var(--shadow); img { transform: scale(1.04); } } & { overflow: hidden; } }

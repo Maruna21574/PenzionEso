@@ -1,0 +1,49 @@
+// Farby (les Malej Fatry + jantárový akcent)
+$ink: #15201a;
+$pine-950: #0a1a12;
+$pine-900: #10261b;
+$pine-800: #183728;
+$pine-700: #1a4430;
+$pine-600: #23603f;
+$paper: #f8f8f4;
+$sand: #eef0e9;
+$sand-2: #dde2d8;
+$forest-950: #08150f;
+$forest-900: #0f2a1d;
+$forest-800: #16382a;
+$forest-700: #224a37;
+$amber-300: #f6cf8b;
+$amber-400: #f2b552;
+$amber-500: #e9a23b;
+$amber-600: #b97714;
+$muted: #5f6d65;
+
+$bp-sm: 600px;
+$bp-md: 900px;
+$bp-lg: 1100px;
+
+:root {
+  --ink: #{$ink};
+  --pine: #{$pine-600};
+  --pine-dark: #{$pine-900};
+  --paper: #{$paper};
+  --sand: #{$sand};
+  --sand-2: #{$sand-2};
+  --forest: #{$forest-900};
+  --amber: #{$amber-500};
+  --amber-soft: #{$amber-300};
+  --muted: #{$muted};
+  --line: rgba(14, 36, 26, .13);
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 1px 2px rgba(14, 36, 26, .05), 0 8px 24px -16px rgba(14, 36, 26, .18);
+  --shadow: 0 22px 48px -22px rgba(14, 36, 26, .28);
+  --shadow-lg: 0 40px 80px -32px rgba(14, 36, 26, .42);
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --container: 1240px;
+  --header-h: 76px;
+  --topbar-h: 38px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}

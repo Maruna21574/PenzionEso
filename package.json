@@ -1,0 +1,21 @@
+{
+  "name": "penzion-eso-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web Penzión Eso – PHP + SCSS + vanilla JS (vhodné pre Websupport hosting)",
+  "scripts": {
+    "css": "sass --style=compressed --no-source-map assets/scss/main.scss assets/css/main.css",
+    "css:watch": "sass --watch assets/scss/main.scss assets/css/main.css",
+    "js": "node build/js.mjs",
+    "img": "node build/images.mjs",
+    "build": "npm run css && npm run js",
+    "serve": "php -S localhost:8000 router.php"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "sass": "^1.97.0",
+    "sharp": "^0.34.0",
+    "three": "^0.180.0"
+  }
+}

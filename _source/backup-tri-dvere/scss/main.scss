@@ -1,0 +1,17 @@
+// Penzión Eso – hlavný súbor štýlov
+// Kompilácia: npm run css   (sass assets/scss/main.scss assets/css/main.css)
+@use 'abstracts/tokens';
+@use 'abstracts/mixins';
+@use 'base/fonts';
+@use 'base/reset';
+@use 'base/typography';
+@use 'layout/layout';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'components/buttons';
+@use 'components/forms';
+@use 'components/cards';
+@use 'components/ui';
+@use 'pages/home';
+@use 'pages/inner';
+@use 'redizajn';

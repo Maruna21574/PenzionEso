@@ -1,0 +1,42 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; transition: color .35s; color: t.$pine-900;
+  .nav-wrap { position: relative;
+    // pozadie je na pseudo-prvku, aby backdrop-filter nerozbil fixované mobilné menu
+    &::before { content: ''; position: absolute; z-index: -1; inset: 7px -.75rem; border-radius: 999px; background: rgba(255, 255, 255, .86); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(14, 36, 26, .08); box-shadow: var(--shadow); transition: opacity .35s; } }
+  .brand__logo--light { display: none; } .brand__logo--dark { display: block; }
+  &.is-transparent:not(.is-scrolled):not(.nav-open) { color: #fff;
+    .nav-wrap::before { opacity: 0; }
+    .brand__logo--light { display: block; } .brand__logo--dark { display: none; }
+    .nav a:not(.btn) { color: #fff; } .nav-toggle { color: #fff; } .brand__text b { color: rgba(255,255,255,.8); } }
+  &.is-scrolled .topbar { margin-top: calc(var(--topbar-h) * -1); }
+}
+.topbar { height: var(--topbar-h); background: t.$pine-950; color: #e7dcc9; font-size: .82rem; transition: margin .35s var(--ease);
+  &__in { display: flex; align-items: center; gap: 1.4rem; height: 100%; }
+  a, span { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; } a:hover { color: t.$amber-300; }
+  .icon { width: 1em; height: 1em; color: t.$amber-400; }
+  &__spacer { flex: 1; } }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none;
+  &__logo { height: 46px; width: auto; }
+  &__text { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; letter-spacing: -.01em; b { display: block; font-family: var(--font-body); font-size: .62rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; } }
+  @media (max-width: 420px) { &__text { display: none; } } }
+.nav { display: flex; align-items: center; gap: 1.6rem;
+  ul { display: flex; gap: .2rem; }
+  a:not(.btn) { display: block; padding: .55rem .85rem; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .95rem; position: relative; transition: background .2s, color .2s;
+    &:hover { background: rgba(31, 77, 56, .09); }
+    &[aria-current] { color: t.$pine-600; font-weight: 600; &::after { content: ''; position: absolute; left: 50%; bottom: .15rem; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); transform: translateX(-50%); } } }
+  @media (min-width: 1081px) { .site-header.is-transparent:not(.is-scrolled) & a:not(.btn):hover { background: rgba(255, 255, 255, .14); } .site-header.is-transparent:not(.is-scrolled) & a[aria-current] { color: #fff; } } }
+.nav-toggle { display: none; width: 48px; height: 48px; border: 0; background: transparent; border-radius: 50%; place-items: center; color: inherit; .icon { width: 28px; height: 28px; } .icon--close { display: none; }
+  &[aria-expanded='true'] { .icon--open { display: none; } .icon--close { display: block; } } }
+@media (max-width: 1080px) {
+  .nav-toggle { display: grid; }
+  .nav { position: fixed; inset: calc(var(--header-h) + var(--topbar-h)) 0 0 0; background: t.$paper; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.5rem; padding: 1.5rem 1.5rem 7rem; overflow-y: auto; transform: translateY(-12px); opacity: 0; visibility: hidden; transition: .3s var(--ease);
+    ul { flex-direction: column; gap: 0; }
+    a:not(.btn) { padding: 1rem .5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; border-bottom: 1px solid var(--line); border-radius: 0; color: t.$pine-900 !important; &[aria-current]::after { left: auto; right: .5rem; top: 50%; bottom: auto; transform: translateY(-50%); } }
+    &__cta { justify-content: center; } }
+  .site-header.nav-open { color: t.$pine-900; .nav-wrap::before { opacity: 1; inset: 0 -1.25rem; border: 0; border-radius: 0; background: t.$paper; box-shadow: none; } .nav { transform: none; opacity: 1; visibility: visible; } .brand__logo--light { display: none; } .brand__logo--dark { display: block; } }
+  .site-header.is-scrolled .nav { inset-block-start: var(--header-h); }
+  body.nav-lock { overflow: hidden; }
+}
+@media (max-width: 719px) { :root { --header-h: 68px; --topbar-h: 36px; } .brand__logo { height: 40px; } }

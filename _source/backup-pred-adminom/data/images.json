@@ -1,0 +1,409 @@
+{
+ "budova": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
+ "izba-1": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "izba-2": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "izba-3": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "izba-4": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "izba-5": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "izba-6": {
+  "w": 1024,
+  "h": 683,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "izba-7": {
+  "w": 1280,
+  "h": 854,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "jedlo-kuracie": {
+  "w": 446,
+  "h": 600,
+  "widths": [
+   446
+  ]
+ },
+ "jedlo-stol": {
+  "w": 833,
+  "h": 600,
+  "widths": [
+   480,
+   800,
+   833
+  ]
+ },
+ "logo-biele": {
+  "w": 334,
+  "h": 200,
+  "widths": []
+ },
+ "logo-hnede": {
+  "w": 334,
+  "h": 200,
+  "widths": []
+ },
+ "okolie-bezky": {
+  "w": 5760,
+  "h": 3840,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "okolie-certova-brana": {
+  "w": 1200,
+  "h": 800,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "okolie-cyklistika": {
+  "w": 2560,
+  "h": 1704,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "okolie-hrebene": {
+  "w": 3264,
+  "h": 1836,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "okolie-lyziarske-stredisko": {
+  "w": 500,
+  "h": 281,
+  "widths": [
+   480,
+   500
+  ]
+ },
+ "okolie-lyzovanie": {
+  "w": 4000,
+  "h": 2649,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "okolie-martin-zima": {
+  "w": 693,
+  "h": 520,
+  "widths": [
+   480,
+   693
+  ]
+ },
+ "okolie-skanzen": {
+  "w": 1335,
+  "h": 890,
+  "widths": [
+   480,
+   800,
+   1200,
+   1335
+  ]
+ },
+ "okolie-turistika": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "okolie-wellness": {
+  "w": 2560,
+  "h": 1707,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ]
+ },
+ "pizza-margherita": {
+  "w": 1080,
+  "h": 823,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "pizza-syr": {
+  "w": 833,
+  "h": 600,
+  "widths": [
+   480,
+   800,
+   833
+  ]
+ },
+ "torta-ovocna": {
+  "w": 446,
+  "h": 600,
+  "widths": [
+   446
+  ]
+ },
+ "zakusky-brownies": {
+  "w": 1000,
+  "h": 667,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "zakusky-cheesecake": {
+  "w": 1000,
+  "h": 581,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "zakusky-cokolada": {
+  "w": 1000,
+  "h": 668,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "zakusky-kremes": {
+  "w": 1000,
+  "h": 667,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "zakusky-malina": {
+  "w": 1000,
+  "h": 582,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "zakusky-rezy": {
+  "w": 1000,
+  "h": 667,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "menu-rimini": {
+  "w": 308,
+  "h": 297,
+  "widths": [
+   308
+  ]
+ },
+ "menu-mozzarela": {
+  "w": 281,
+  "h": 274,
+  "widths": [
+   281
+  ]
+ },
+ "menu-hubova": {
+  "w": 265,
+  "h": 257,
+  "widths": [
+   265
+  ]
+ },
+ "menu-leonardo": {
+  "w": 274,
+  "h": 258,
+  "widths": [
+   274
+  ]
+ },
+ "menu-frutti-di-mare": {
+  "w": 275,
+  "h": 281,
+  "widths": [
+   275
+  ]
+ },
+ "menu-alcapone": {
+  "w": 286,
+  "h": 281,
+  "widths": [
+   286
+  ]
+ },
+ "menu-milanska": {
+  "w": 265,
+  "h": 257,
+  "widths": [
+   265
+  ]
+ },
+ "menu-sardelova": {
+  "w": 279,
+  "h": 283,
+  "widths": [
+   279
+  ]
+ },
+ "menu-vegetarianska": {
+  "w": 281,
+  "h": 274,
+  "widths": [
+   281
+  ]
+ },
+ "menu-studentska": {
+  "w": 265,
+  "h": 257,
+  "widths": [
+   265
+  ]
+ },
+ "menu-labuzo": {
+  "w": 260,
+  "h": 248,
+  "widths": [
+   260
+  ]
+ },
+ "menu-sicilska": {
+  "w": 274,
+  "h": 284,
+  "widths": [
+   274
+  ]
+ },
+ "menu-neapolska": {
+  "w": 274,
+  "h": 284,
+  "widths": [
+   274
+  ]
+ },
+ "menu-mama-mia": {
+  "w": 275,
+  "h": 273,
+  "widths": [
+   275
+  ]
+ },
+ "menu-cardinale": {
+  "w": 275,
+  "h": 273,
+  "widths": [
+   275
+  ]
+ },
+ "menu-quatro-formagi": {
+  "w": 267,
+  "h": 269,
+  "widths": [
+   267
+  ]
+ },
+ "menu-tuniakova": {
+  "w": 287,
+  "h": 289,
+  "widths": [
+   287
+  ]
+ },
+ "menu-hawai": {
+  "w": 260,
+  "h": 248,
+  "widths": [
+   260
+  ]
+ },
+ "menu-gazdovska": {
+  "w": 283,
+  "h": 274,
+  "widths": [
+   283
+  ]
+ }
+}

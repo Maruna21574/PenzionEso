@@ -1,0 +1,57 @@
+<?php
+$meta = [
+    'title'       => 'Výlety a šport v okolí Bystričky pri Martine | Eso',
+    'description' => 'Tipy na výlety z penziónu Eso: turistika v Malej Fatre, cyklotrasy, lyžiarske strediská, Čertova brána a Múzeum slovenskej dediny v Martine.',
+    'hero'        => true,
+];
+$schema[] = schema_breadcrumbs([['Domov', '/'], ['Relax a šport', '/relax-a-sport/']]);
+page_hero('Relax a šport', 'Aktívny pobyt aj <em>ticho prírody</em>', 'V okolí Bystričky a Martina nájdete množstvo turistických a cyklistických trás, lyžovanie aj pokojné prechádzky v Malej Fatre.', 'okolie-cyklistika', [['Relax a šport', '/relax-a-sport/']]);
+page_facts([
+    ['mountain', 'Turistika', 'Malá Fatra'],
+    ['bike', 'Cyklotrasy', 'Turiec'],
+    ['snow', 'V zime', 'lyže a bežky'],
+    ['compass', 'Mesto Martin', 'pár minút autom'],
+]);
+?>
+<section class="section">
+  <div class="container">
+    <?php section_head('Čo robiť', 'Štyri dôvody, prečo sa <em>vrátiť</em>', 'U nás si prídu na svoje všetci – milovníci aktívneho pohybu aj tí, ktorí uprednostňujú oddych v tichu prírody.'); ?>
+    <div class="activity-grid">
+      <?php foreach (data('activities') as [$id, $t, $im, $d]): ?>
+      <article class="activity" data-reveal>
+        <?= img($im, $t, ['sizes' => '(min-width: 900px) 25vw, 100vw']) ?>
+        <div><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
+      </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<?php marquee(['Veľká lúka', 'Martinské hole', 'Valčianska dolina', 'Čertova brána', 'Skanzen v Martine']); ?>
+
+<?php require __DIR__ . '/../inc/trips.php'; ?>
+
+<section class="section">
+  <div class="container split">
+    <div class="split__text" data-reveal>
+      <p class="eyebrow">O obci</p>
+      <h2>Bystrička <em>pod Malou Fatrou</em></h2>
+      <p class="lead">Bystrička je obec v okrese Martin, v Žilinskom kraji, v regióne Turiec. Leží na západnej strane Turčianskej kotliny, pod pohorím Malá Fatra (Lúčanská Fatra a Martinské hole).</p>
+      <dl class="facts">
+        <div><dt>Nadmorská výška</dt><dd>cca 450 m</dd></div>
+        <div><dt>Rozloha</dt><dd>cca 19 km²</dd></div>
+        <div><dt>Obyvateľov</dt><dd>cca 1 490</dd></div>
+        <div><dt>Prvá zmienka</dt><dd>1258</dd></div>
+      </dl>
+      <p>Obec je vynikajúcou východiskovou oblasťou pre turistiku. Po dni plnom zážitkov si môžete dopriať zaslúžený oddych v pokojnom prostredí penziónu, kde načerpáte nové sily.</p>
+    </div>
+    <div class="split__media" data-reveal>
+      <div class="mosaic mosaic--3">
+        <?= img('okolie-lyziarske-stredisko', 'Lyžiarske stredisko v okolí', ['sizes' => '(min-width: 900px) 25vw, 50vw']) ?>
+        <?= img('okolie-bezky', 'Bežkár v zasneženom lese', ['sizes' => '(min-width: 900px) 20vw, 50vw']) ?>
+        <?= img('okolie-martin-zima', 'Martin v zime', ['sizes' => '(min-width: 900px) 25vw, 50vw']) ?>
+      </div>
+    </div>
+  </div>
+</section>
+

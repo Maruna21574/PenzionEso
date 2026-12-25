@@ -1,0 +1,51 @@
+// Farby z budovy penziónu: omietka, muškáty, okrové dvere, bridlica
+$ink: #221c1a;
+$brand-950: #181416;
+$brand-900: #262023;
+$brand-800: #3a2b2d;
+$brand-700: #8c172b;
+$brand-600: #b0233a; // muškát
+$paper: #fbf6ec;     // omietka
+$sand: #f3e8d2;
+$sand-2: #e3d3b4;
+$slate-950: #1c1c21;
+$slate-900: #2b2b31; // strecha
+$slate-800: #3a3a42;
+$slate-700: #4a4a53;
+$amber-300: #f6c65b;
+$amber-400: #efb02e;
+$amber-500: #e8a016; // okrové dvere
+$amber-600: #a96f08;
+$muted: #6d615a;
+
+$bp-sm: 600px;
+$bp-md: 900px;
+$bp-lg: 1100px;
+
+:root {
+  --ink: #{$ink};
+  --pine: #{$brand-600};
+  --pine-dark: #{$brand-900};
+  --paper: #{$paper};
+  --sand: #{$sand};
+  --sand-2: #{$sand-2};
+  --forest: #{$slate-900};
+  --amber: #{$amber-500};
+  --amber-soft: #{$amber-300};
+  --muted: #{$muted};
+  --line: rgba(34, 28, 26, .18);
+  --rule: 1.5px solid #221c1a;
+  --arch: 999px 999px 0 0;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --radius-sm: 3px;
+  --shadow-sm: none;
+  --shadow: 7px 7px 0 rgba(34, 28, 26, .92);
+  --shadow-lg: 12px 12px 0 rgba(34, 28, 26, .92);
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --container: 1240px;
+  --header-h: 76px;
+  --topbar-h: 38px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}

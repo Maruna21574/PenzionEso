@@ -1,0 +1,80 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+$pad: clamp(1.25rem, 4vw, 4rem);
+
+// ÚVOD: tri dvere
+.doors { display: flex; flex-direction: column; background: t.$ink; color: #fff; @include m.up(t.$bp-md) { flex-direction: row; height: max(100svh, 660px); } }
+.door { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 62svh; padding: $pad; color: #fff; text-decoration: none; flex: 1;
+  img { @include m.cover; z-index: -2; transition: transform 1.2s var(--ease), filter .6s; }
+  &::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(13, 11, 10, .55), rgba(13, 11, 10, .05) 30%, rgba(13, 11, 10, .25) 55%, rgba(13, 11, 10, .9)); }
+  &__word { font-size: clamp(3.4rem, 6.4vw, 7.5rem); font-weight: 800; letter-spacing: -.055em; line-height: .86; }
+  &__text { max-width: 34ch; margin-top: 1rem; font-size: 1.05rem; line-height: 1.5; }
+  &__go { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .5); font-weight: 700; .icon { width: 1.6rem; height: 1.6rem; transition: transform .3s; } }
+  &:focus-visible { outline-offset: -6px; }
+  & + & { @include m.up(t.$bp-md) { border-left: 2px solid t.$ink; } }
+  @include m.up(t.$bp-md) { min-height: 0; transition: flex-grow .7s var(--ease);
+    img { filter: saturate(.75); }
+    &__text { min-height: 3.2em; opacity: 0; translate: 0 12px; transition: opacity .4s, translate .5s var(--ease); }
+    &:hover, &:focus-visible { flex-grow: 1.9; img { filter: none; transform: scale(1.05); } .door__text { opacity: 1; translate: 0 0; } .door__go .icon { transform: translateX(8px); } } } }
+@media (hover: none) { .door__text { opacity: 1; translate: 0 0; } }
+
+// veta + rezervácia
+.hello { display: grid; gap: 2.5rem; padding: clamp(4rem, 9vw, 9rem) $pad; @include m.up(t.$bp-lg) { grid-template-columns: 2.2fr 1fr; gap: 5rem; align-items: end; }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 6rem); text-wrap: balance; line-height: .92; letter-spacing: -.05em; span { color: t.$brown-600; } }
+  p { max-width: 42ch; font-size: 1.2rem; } }
+.booking { display: grid; background: t.$ink; color: #fff; width: 100%; margin: 0; padding: 0 !important; border-radius: 0; box-shadow: none;
+  @include m.up(t.$bp-md) { grid-template-columns: 1.2fr 1fr 1fr 1fr 1.1fr; }
+  @include m.down(t.$bp-md) { grid-template-columns: 1fr 1fr; .booking__field:first-child, .booking__field:nth-child(4), .booking__submit { grid-column: 1 / -1; } }
+  &__field { min-width: 0; display: grid; gap: .4rem; padding: 1.5rem $pad; border-right: 1px solid rgba(255, 255, 255, .15); border-bottom: 1px solid rgba(255, 255, 255, .15); @include m.up(t.$bp-md) { border-bottom: 0; padding-inline: 1.5rem; &:first-child { padding-left: $pad; } }
+    label { font-size: .85rem; color: #a49c94; .icon { display: none; } }
+    select, input { width: 100%; min-width: 0; min-height: 0; border: 0; padding: 0; background-color: transparent; color: #fff; color-scheme: dark; font-size: 1.25rem; font-weight: 600; border-radius: 0; box-shadow: none !important; &:focus { background-color: transparent; } option { color: t.$ink; } } }
+  &__submit { min-height: 92px; font-size: 1.2rem; --bg: #{t.$amber-500}; --fg: #{t.$ink}; &:hover { --bg: #fff; } } }
+
+// izby: cenník s fotkou, ktorá sa mení
+.rates { padding: clamp(4rem, 9vw, 8rem) $pad; h2 { margin-bottom: clamp(2rem, 4vw, 4rem); }
+  &__list { position: relative; @include m.up(t.$bp-md) { padding-right: 46%; min-height: 540px; } } }
+.rate { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1.5rem; align-items: baseline; padding: 2rem 0; border-top: 2px solid t.$ink; text-decoration: none; transition: color .25s;
+  &:last-child { border-bottom: 2px solid t.$ink; }
+  b { font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+  strong { font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 400; letter-spacing: -.04em; white-space: nowrap; small { font-size: .9rem; letter-spacing: 0; color: var(--muted); } }
+  span { grid-column: 1 / -1; max-width: 48ch; color: var(--muted); }
+  img { display: none; }
+  &:hover, &:focus-visible { color: t.$brown-600; }
+  @include m.up(t.$bp-md) { img { display: block; position: absolute; top: 0; right: 0; width: 42%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; pointer-events: none; }
+    &:first-child img { opacity: 1; } &:hover img, &:focus-visible img { opacity: 1; z-index: 2; } } }
+.rates__note { margin-top: 1.6rem; max-width: 60ch; color: var(--muted); a { color: t.$ink; font-weight: 700; } }
+
+// pizza: otáča sa pri rolovaní
+.oven { position: relative; overflow: hidden; background: t.$ink; color: t.$cream; display: grid; gap: 3rem; padding: clamp(4rem, 9vw, 8rem) $pad; @include m.up(t.$bp-md) { grid-template-columns: 1fr 1fr; gap: 5rem; }
+  h2 { color: #fff; }
+  &__pie { align-self: center; justify-self: center; width: min(100%, 720px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; @include m.up(t.$bp-md) { width: calc(100% + #{$pad}); max-width: none; justify-self: start; margin-right: calc(-1 * #{$pad}); }
+    img { width: 100%; height: 100%; object-fit: cover; scale: 1.24; } }
+  &__intro { font-size: 1.25rem; max-width: 40ch; margin-block: 1.5rem 2.5rem; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1.5rem; padding: .9rem 0; border-bottom: 1px solid rgba(255, 255, 255, .18); b { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; } span { font-size: 1.5rem; color: t.$amber-400; } small { grid-column: 1 / -1; color: #a49c94; } }
+  &__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.5rem; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .oven__pie { animation: spin linear both; animation-timeline: view(); }
+  }
+}
+@keyframes spin { from { rotate: -70deg; } to { rotate: 70deg; } }
+
+// okolie
+.outside { position: relative; isolation: isolate; min-height: 92svh; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: clamp(3rem, 7vw, 7rem) $pad; color: #fff;
+  > img { @include m.cover; z-index: -2; }
+  &::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(13, 11, 10, .65), rgba(13, 11, 10, .1) 45%, rgba(13, 11, 10, .8)); }
+  h2 { color: #fff; max-width: 12ch; }
+  ul { display: grid; gap: 0 2rem; @include m.up(t.$bp-md) { grid-template-columns: repeat(3, 1fr); } li { border-top: 2px solid #fff; padding-block: 1rem 1.4rem; b { display: block; font-size: 1.6rem; letter-spacing: -.02em; } } }
+  .btn { margin-top: 1rem; } }
+
+// hlasy hostí
+.says { padding: clamp(4rem, 9vw, 8rem) 0; h2 { padding-inline: $pad; margin-bottom: 3rem; }
+  &__track { display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 760px); gap: clamp(2rem, 5vw, 5rem); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: $pad; padding: 0 $pad 1.5rem; scrollbar-width: thin; scrollbar-color: t.$ink transparent; }
+  figure { scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; border-top: 2px solid t.$ink; padding-top: 1.8rem; }
+  blockquote p { font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.3; letter-spacing: -.02em; }
+  figcaption { font-weight: 700; color: t.$brown-600; } }
+
+// otázky
+.ask { display: grid; gap: 2rem; padding: clamp(4rem, 9vw, 8rem) $pad; background: #fff; @include m.up(t.$bp-md) { grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; h2 { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  h2 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+  .faq { gap: 0; } .faq__item { border: 0; border-top: 1px solid var(--line); background: none; box-shadow: none; summary { padding-inline: 0; font-size: 1.35rem; } .faq__body { padding-inline: 0; } summary i { background: none; } summary i::before, summary i::after { background: t.$ink; } } }

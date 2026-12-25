@@ -1,0 +1,50 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+.intro { position: relative; isolation: isolate; min-height: max(100svh, 640px); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; padding-top: var(--header-h);
+  > picture, > img { @include m.cover; z-index: -2; object-position: center bottom; }
+  &::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(25, 14, 4, .5), rgba(25, 14, 4, .2) 45%, rgba(25, 14, 4, .7)); }
+  &__title { margin: auto; text-align: center; padding-block: 3rem; h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.08; } p { font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.45rem); margin-top: 1.2rem; } }
+  &__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2.5rem; padding-block: 1.6rem 2rem; font-weight: 600; a { display: inline-flex; align-items: center; gap: .6rem; text-underline-offset: .4em; } div { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; } } }
+.booking { display: grid; background: #fff; color: t.$ink; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); overflow: hidden; padding: 0 !important;
+  @include m.up(t.$bp-md) { grid-template-columns: 1.2fr 1fr 1fr 1fr auto; }
+  @include m.down(t.$bp-md) { grid-template-columns: 1fr 1fr; .booking__field:first-child, .booking__field:nth-child(4), .booking__submit { grid-column: 1 / -1; } }
+  &__field { min-width: 0; padding: 1.3rem 1.6rem; display: grid; gap: .4rem; @include m.down(t.$bp-md) { padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
+    label { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); .icon { display: none; } }
+    select, input { width: 100%; min-width: 0; min-height: 0; border: 0; padding: 0; background-color: transparent; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; box-shadow: none !important; border-radius: 0; } }
+  &__submit { border: 0; border-radius: 0; min-height: 66px; padding-inline: 2.6rem; --bg: #{t.$brown-600}; &:hover { --bg: #{t.$brown-950}; } } }
+
+// nadpis vľavo, text vpravo (ako na pôvodnom webe)
+.lede { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); @include m.up(t.$bp-md) { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  p { max-width: 60ch; } p + p { margin-top: 1rem; } strong { color: t.$brown-600; } }
+.block { padding-block: clamp(4rem, 8vw, 7rem); &--tint { background: t.$sand; } &--flush { padding-bottom: 0; } }
+.more { font-weight: 700; color: t.$brown-600; text-underline-offset: .45em; }
+
+// služby: fotka, nadpis, text – bez kariet
+.services { display: grid; gap: 3rem 1.8rem; @include m.up(t.$bp-sm) { grid-template-columns: 1fr 1fr; } @include m.up(t.$bp-lg) { grid-template-columns: repeat(4, 1fr); }
+  article { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+  img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  h3 { color: t.$brown-600; margin-top: .5rem; } p { flex: 1; } }
+
+// izby: fotka + hnedý panel
+.stay { display: grid; @include m.up(t.$bp-md) { grid-template-columns: 1.5fr 1fr; &:nth-of-type(even) .stay__photo { order: 2; } }
+  & + & { margin-top: 2.5rem; }
+  &__photo { position: relative; min-height: 280px; @include m.up(t.$bp-md) { min-height: 480px; } img { @include m.cover; } }
+  &__panel { background: t.$brown-600; color: #fff; padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.2rem; h3 { color: #fff; font-size: clamp(1.9rem, 3vw, 2.6rem); } }
+  &__price { font-size: 1.6rem; font-weight: 800; small { font-size: .9rem; font-weight: 600; } }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.5rem; width: 100%; border-top: 1px solid rgba(255, 255, 255, .4); padding-top: 1.2rem; }
+  .btn { --bg: #fff; --fg: #{t.$brown-600}; margin-top: .5rem; } }
+
+// pás fotiek jedla
+.strip { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  img { height: clamp(220px, 30vw, 420px); width: auto; max-width: none; flex: none; scroll-snap-align: start; object-fit: cover; } }
+
+// recenzie
+.voices { display: grid; grid-auto-flow: column; grid-auto-columns: min(84%, 400px); gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1.2rem; scrollbar-width: thin; scrollbar-color: t.$brown-600 t.$sand-2;
+  figure { scroll-snap-align: start; background: t.$brown-600; color: #fff; padding: 2.2rem; display: flex; flex-direction: column; gap: 1rem; }
+  figcaption { font-family: var(--font-display); font-size: 1.5rem; } .stars { color: #fff; } blockquote p { font-size: .98rem; } }
+
+// FAQ s fotkou
+.answers { display: grid; @include m.up(t.$bp-md) { grid-template-columns: 2fr 3fr; }
+  &__photo { position: relative; min-height: 260px; img { @include m.cover; } }
+  &__body { padding: clamp(3rem, 6vw, 6rem) max(1.25rem, 5vw); h2 { margin-bottom: 2rem; } }
+  .faq { gap: 0; } .faq__item { border: 0; border-bottom: 1px solid var(--line); background: none; box-shadow: none; border-radius: 0; summary { padding-inline: 0; } .faq__body { padding-inline: 0; } summary i { background: none; } summary i::before, summary i::after { background: t.$brown-600; } } }

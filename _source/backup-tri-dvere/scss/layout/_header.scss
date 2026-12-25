@@ -1,0 +1,39 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; transition: background .35s, box-shadow .35s, transform .35s var(--ease); color: t.$brown-900;
+  background: rgba(251, 247, 239, .92); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 0 var(--line);
+  .brand__logo--light { display: none; } .brand__logo--dark { display: block; }
+  &.is-transparent:not(.is-scrolled):not(.nav-open) { background: transparent; backdrop-filter: none; box-shadow: none; color: #fff;
+    .brand__logo--light { display: block; } .brand__logo--dark { display: none; }
+    .nav a:not(.btn) { color: #fff; } .nav-toggle { color: #fff; } .brand__text b { color: rgba(255,255,255,.8); } }
+  &.is-scrolled .topbar { margin-top: calc(var(--topbar-h) * -1); }
+}
+.topbar { height: var(--topbar-h); background: t.$brown-950; color: #e7dcc9; font-size: .82rem; transition: margin .35s var(--ease);
+  &__in { display: flex; align-items: center; gap: 1.4rem; height: 100%; }
+  a, span { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; } a:hover { color: t.$amber-300; }
+  .icon { width: 1em; height: 1em; color: t.$amber-400; }
+  &__spacer { flex: 1; } }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none;
+  &__logo { height: 54px; width: auto; }
+  &__text { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; letter-spacing: -.01em; b { display: block; font-family: var(--font-body); font-size: .62rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; } }
+  @media (max-width: 420px) { &__text { display: none; } } }
+.nav { display: flex; align-items: center; gap: 1.6rem;
+  ul { display: flex; gap: .2rem; }
+  a:not(.btn) { display: block; padding: .55rem .85rem; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .95rem; position: relative; transition: background .2s, color .2s;
+    &:hover { background: rgba(18, 16, 14, .09); }
+    &[aria-current] { color: t.$brown-600; font-weight: 600; &::after { content: ''; position: absolute; left: 50%; bottom: .15rem; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); transform: translateX(-50%); } } }
+  @media (min-width: 1081px) { .site-header.is-transparent:not(.is-scrolled) & a:not(.btn):hover { background: rgba(255, 255, 255, .14); } .site-header.is-transparent:not(.is-scrolled) & a[aria-current] { color: #fff; } } }
+.nav-toggle { display: none; width: 48px; height: 48px; border: 0; background: transparent; border-radius: 50%; place-items: center; color: inherit; .icon { width: 28px; height: 28px; } .icon--close { display: none; }
+  &[aria-expanded='true'] { .icon--open { display: none; } .icon--close { display: block; } } }
+@media (max-width: 1080px) {
+  .nav-toggle { display: grid; }
+  .nav { position: fixed; inset: calc(var(--header-h) + var(--topbar-h)) 0 0 0; background: t.$cream; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.5rem; padding: 1.5rem 1.5rem 7rem; overflow-y: auto; transform: translateY(-12px); opacity: 0; visibility: hidden; transition: .3s var(--ease);
+    ul { flex-direction: column; gap: 0; }
+    a:not(.btn) { padding: 1rem .5rem; font-size: 1.35rem; font-family: var(--font-display); border-bottom: 1px solid var(--line); border-radius: 0; color: t.$brown-900 !important; &[aria-current]::after { left: auto; right: .5rem; top: 50%; bottom: auto; transform: translateY(-50%); } }
+    &__cta { justify-content: center; } }
+  .site-header.nav-open { background: t.$cream; color: t.$brown-900; .nav { transform: none; opacity: 1; visibility: visible; } .brand__logo--light { display: none; } .brand__logo--dark { display: block; } }
+  .site-header.is-scrolled .nav { inset-block-start: var(--header-h); }
+  body.nav-lock { overflow: hidden; }
+}
+@media (max-width: 719px) { :root { --header-h: 68px; --topbar-h: 36px; } .brand__logo { height: 44px; } }

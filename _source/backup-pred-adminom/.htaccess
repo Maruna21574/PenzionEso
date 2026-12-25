@@ -1,0 +1,77 @@
+# Penzión Eso – Apache (Websupport hosting)
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) HTTPS + www (iba na ostrej doméne, lokálne vývojové adresy sa nedotknú)
+RewriteCond %{HTTP_HOST} ^(www\.)?penzioneso\.sk$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.penzioneso.sk%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^penzioneso\.sk$ [NC]
+RewriteRule ^ https://www.penzioneso.sk%{REQUEST_URI} [L,R=301]
+
+# 2) Staré adresy z WordPressu -> nové (zachová SEO hodnotu)
+RewriteRule ^ubytovanie/141/?$      /ubytovanie/izba-standard/ [L,R=301]
+RewriteRule ^ubytovanie/deluxe/?$   /ubytovanie/izba-deluxe/   [L,R=301]
+RewriteRule ^zamestnanie/?$         /kariera/                  [L,R=301]
+RewriteRule ^cennik/?$              /ubytovanie/               [L,R=301]
+RewriteRule ^(cukraren|restauracia|pizzeria|kontakt|kariera)$ /$1/ [L,R=301]
+
+# 3) Súkromné priečinky a súbory nie sú dostupné z webu
+RewriteRule ^(inc|data|config|pages|storage|build|_source|node_modules|assets/scss|assets/js/src)(/|$) - [F,L]
+RewriteRule ^api/contact\.php$ - [F,L]
+RewriteRule ^(package(-lock)?\.json|router\.php|README\.md|\.git.*)$ - [F,L]
+
+# 4) Front controller
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Kompresia
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml image/svg+xml font/woff2 application/manifest+json
+</IfModule>
+
+# Typy súborov
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+AddDefaultCharset UTF-8
+</IfModule>
+
+# Cache prehliadača
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType application/manifest+json "access plus 1 week"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|jpe?g|png|svg|woff2|css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+<IfModule mod_setenvif.c>
+SetEnvIf Request_URI "^/(.*)$" ok=1
+</IfModule>
+Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+# PHP
+<IfModule mod_php.c>
+php_flag display_errors off
+</IfModule>

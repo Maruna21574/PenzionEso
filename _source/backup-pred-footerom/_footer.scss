@@ -1,0 +1,19 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+.site-footer { background: t.$forest-950; color: #c7d3cb; font-size: .97rem;
+  a { text-decoration: none; &:not(.btn):hover { color: t.$amber-300; } }
+  h3 { font-family: var(--font-body); color: #fff; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.2rem; } }
+.footer-cta { background: linear-gradient(120deg, t.$brown-800, t.$brown-950); color: #fff; padding-block: clamp(2.5rem, 5vw, 4rem);
+  &__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+  h2 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+  &__actions { display: flex; flex-wrap: wrap; gap: .9rem; } }
+.footer-grid { display: grid; gap: 2.5rem; padding-block: 4rem 3rem; @include m.up(t.$bp-md) { grid-template-columns: 1.4fr 1fr 1.2fr 1.3fr; } @media (min-width: 600px) and (max-width: 899px) { grid-template-columns: 1fr 1fr; } }
+.footer-about { p { margin: 1.2rem 0; max-width: 34ch; line-height: 1.6; } .brand img { height: 56px; width: auto; } }
+.social { display: inline-flex; gap: .6rem; align-items: center; font-weight: 600; color: #fff; }
+.footer-links { display: grid; gap: .6rem; }
+.footer-contact { display: grid; gap: 1rem; p { display: flex; gap: .8rem; line-height: 1.5; } .icon { color: t.$amber-400; margin-top: .15rem; } }
+.footer-hours { display: grid; grid-template-columns: 1fr; gap: 0; dt { color: #fff; font-weight: 600; margin-top: .9rem; } dt:first-child { margin-top: 0; } dd { color: #a8b9ae; } }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 2rem; padding-block: 1.6rem 2rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .85rem; color: #8ea196; @include m.down(t.$bp-md) { padding-bottom: 6rem; } }
+.mobile-bar { position: fixed; z-index: 90; inset: auto .75rem .75rem .75rem; display: none; grid-template-columns: 1fr 1.4fr 1fr; gap: .4rem; padding: .4rem; border-radius: 20px; background: rgba(23, 17, 12, .92); backdrop-filter: blur(14px); box-shadow: var(--shadow-lg);
+  a { display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .8rem .4rem; border-radius: 14px; color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; &.is-primary { background: t.$amber-500; color: t.$brown-950; } }
+  @media (max-width: 899px) { display: grid; } }

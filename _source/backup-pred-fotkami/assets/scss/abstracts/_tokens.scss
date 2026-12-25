@@ -1,0 +1,49 @@
+// Farby (odvodené z hnedého loga Eso + les Malej Fatry)
+$ink: #19130e;
+$brown-950: #110c08;
+$brown-900: #1f1710;
+$brown-800: #3a2817;
+$brown-700: #4f3319;
+$brown-600: #6b4423;
+$cream: #ffffff;
+$sand: #f6f2ec;
+$sand-2: #e7ded2;
+$forest-950: #110c08;
+$forest-900: #1f1710;
+$forest-800: #2c2015;
+$forest-700: #3a2a1a;
+$amber-300: #ecc88a;
+$amber-400: #dcab5e;
+$amber-500: #c98d35;
+$amber-600: #8c5d1f;
+$muted: #74675b;
+
+$bp-sm: 600px;
+$bp-md: 900px;
+$bp-lg: 1100px;
+
+:root {
+  --ink: #{$ink};
+  --brown: #{$brown-600};
+  --brown-dark: #{$brown-900};
+  --cream: #{$cream};
+  --sand: #{$sand};
+  --sand-2: #{$sand-2};
+  --forest: #{$forest-900};
+  --amber: #{$amber-500};
+  --amber-soft: #{$amber-300};
+  --muted: #{$muted};
+  --line: rgba(23, 17, 12, .13);
+  --radius: 22px;
+  --radius-lg: 32px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 2px 8px rgba(23, 17, 12, .07);
+  --shadow: 0 14px 40px -12px rgba(23, 17, 12, .22);
+  --shadow-lg: 0 30px 70px -20px rgba(23, 17, 12, .35);
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bricolage', Georgia, 'Times New Roman', serif;
+  --container: 1240px;
+  --header-h: 76px;
+  --topbar-h: 0px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
