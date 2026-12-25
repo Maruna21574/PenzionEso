@@ -18,6 +18,10 @@ RewriteRule ^ubytovanie/141/?$      /ubytovanie/izba-standard/ [L,R=301]
 RewriteRule ^ubytovanie/deluxe/?$   /ubytovanie/izba-deluxe/   [L,R=301]
 RewriteRule ^zamestnanie/?$         /kariera/                  [L,R=301]
 RewriteRule ^cennik/?$              /ubytovanie/               [L,R=301]
+RewriteRule ^vinaren/?$          /restauracia/              [L,R=301]
+RewriteRule ^kariera/pomocny-kuchar/?$ /kariera/          [L,R=301]
+RewriteRule ^(oznam|dakujeme|ahoj-svet)/?$ /              [L,R=301]
+RewriteRule ^category/            /                          [L,R=301]
 RewriteRule ^(cukraren|restauracia|pizzeria|kontakt|kariera)$ /$1/ [L,R=301]
 
 # 3) Súkromné priečinky a súbory nie sú dostupné z webu
