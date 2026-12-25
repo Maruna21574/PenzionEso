@@ -1,5 +1,6 @@
-// Plynulé prelínanie medzi stránkami (prehliadače bez podpory prepnú stránku ako doteraz)
-@media (prefers-reduced-motion: no-preference) {
+// Plynulé prelínanie medzi stránkami na počítači (prehliadače bez podpory prepnú stránku ako doteraz).
+// Na mobile je vypnuté: v Safari s ním hlavička stránky podskakovala.
+@media (prefers-reduced-motion: no-preference) and (min-width: 1081px) {
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: hlavicka; }
   ::view-transition-old(root) { animation: vt-out .22s ease both; }

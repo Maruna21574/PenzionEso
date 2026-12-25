@@ -11,6 +11,8 @@
   &__in > :nth-child(2) { animation-delay: .08s; }
   &__in > :nth-child(3) { animation-delay: .16s; }
   &__in > :nth-child(4) { animation-delay: .24s; } }
+// na mobile je hlavička po otvorení stránky hneď na mieste
+@media (max-width: 1080px) { .page-hero__media img, .page-hero__in > * { animation: none; } }
 @keyframes hero-zoom { from { transform: scale(1.04); } to { transform: scale(1); } }
 @keyframes hero-up { from { opacity: 0; transform: translateY(26px); } }
 .page-ochrana-osobnych-udajov, .page-obchodne-podmienky, .page-rezervacia { .page-hero { min-height: 420px; } }
