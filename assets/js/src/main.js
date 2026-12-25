@@ -782,16 +782,6 @@ const solve = token => new Promise(done => {
   }));
 })();
 
-/* Úvod: fotka budovy sa posúva pomalšie ako text */
-(() => {
-  const top = $('.top'), photo = top && $('img', top);
-  if (!photo || reduceMotion) return;
-  let queued = false;
-  const move = () => { queued = false; if (scrollY < top.offsetTop + top.offsetHeight) photo.style.transform = `translate3d(0, ${Math.round(scrollY * .3)}px, 0)`; };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
-  move();
-})();
-
 /* Karty ponuky: jemné naklonenie za myšou */
 (() => {
   if (reduceMotion || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
